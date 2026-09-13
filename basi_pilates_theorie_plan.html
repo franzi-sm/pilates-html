@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BASI Mat Pilates — Theorie Fahrplan</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+:root{
+  --paper:#EEEBE2;
+  --paper-raised:#F7F5EE;
+  --ink:#252822;
+  --ink-soft:#5B6055;
+  --line:#D9D3C2;
+  --red:#A8412F;
+  --red-soft:#F1E0DB;
+  --ochre:#A9791F;
+  --ochre-soft:#F1E7CE;
+  --sage:#516B54;
+  --sage-soft:#DFE7DC;
+  --navy:#2E3D42;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'IBM Plex Sans', sans-serif;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:760px; margin:0 auto; padding:32px 20px 80px;}
+
+header.hero{margin-bottom:28px;}
+.eyebrow{
+  font-family:'IBM Plex Sans';
+  font-size:12.5px;
+  color:var(--ink-soft);
+  letter-spacing:0.02em;
+  margin:0 0 6px;
+}
+h1{
+  font-family:'Fraunces', serif;
+  font-weight:600;
+  font-size:clamp(28px, 6vw, 38px);
+  line-height:1.08;
+  margin:0 0 10px;
+  color:var(--ink);
+}
+.sub{
+  font-size:15px;
+  color:var(--ink-soft);
+  max-width:52ch;
+  margin:0;
+}
+
+/* overall progress */
+.overall{
+  margin-top:22px;
+  background:var(--paper-raised);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:16px 18px;
+}
+.overall-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;}
+.overall-top span:first-child{font-size:13px; color:var(--ink-soft);}
+.overall-top span:last-child{font-family:'Fraunces'; font-weight:600; font-size:17px;}
+.bar-track{height:7px; background:var(--line); border-radius:99px; overflow:hidden;}
+.bar-fill{height:100%; background:var(--sage); border-radius:99px; transition:width .4s ease;}
+
+/* timeline nav */
+nav.timeline{
+  display:flex;
+  gap:6px;
+  margin:26px 0 30px;
+  overflow-x:auto;
+  padding-bottom:4px;
+}
+.tl-node{
+  flex:1 0 auto;
+  min-width:130px;
+  cursor:pointer;
+  border:1px solid var(--line);
+  background:var(--paper-raised);
+  border-radius:10px;
+  padding:11px 12px;
+  transition:border-color .2s, transform .15s;
+}
+.tl-node:hover{transform:translateY(-1px);}
+.tl-node.active{border-color:var(--ink); border-width:1.5px;}
+.tl-node .tl-label{
+  font-family:'Fraunces'; font-weight:600; font-size:15px; margin:0 0 2px;
+}
+.tl-node .tl-cadence{font-size:11.5px; color:var(--ink-soft); margin:0 0 8px;}
+.tl-node .tl-bar{height:4px; background:var(--line); border-radius:99px; overflow:hidden;}
+.tl-node .tl-bar-fill{height:100%; background:var(--sage);}
+
+/* phase sections */
+section.phase{margin-bottom:14px; scroll-margin-top:16px;}
+.phase-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  border-radius:10px 10px 0 0;
+  cursor:pointer;
+  user-select:none;
+}
+.phase-head .dot{width:9px; height:9px; border-radius:50%; flex:0 0 auto;}
+.phase-head h2{font-family:'Fraunces'; font-weight:600; font-size:19px; margin:0; flex:1;}
+.phase-head .cadence-tag{
+  font-size:11.5px;
+  padding:3px 9px;
+  border-radius:99px;
+  white-space:nowrap;
+}
+.phase-head .chev{font-size:13px; color:var(--ink-soft); transition:transform .2s;}
+.phase-head.open .chev{transform:rotate(180deg);}
+
+.phase.color-red .phase-head{background:var(--red-soft);}
+.phase.color-red .dot{background:var(--red);}
+.phase.color-red .cadence-tag{background:var(--red); color:#fff;}
+.phase.color-ochre .phase-head{background:var(--ochre-soft);}
+.phase.color-ochre .dot{background:var(--ochre);}
+.phase.color-ochre .cadence-tag{background:var(--ochre); color:#fff;}
+
+.phase-tagline{
+  padding:10px 16px 4px;
+  font-size:13.5px;
+  color:var(--ink-soft);
+  font-style:italic;
+  border-left:1px solid var(--line);
+  border-right:1px solid var(--line);
+  background:var(--paper-raised);
+}
+
+.phase-body{
+  border:1px solid var(--line);
+  border-top:none;
+  border-radius:0 0 10px 10px;
+  background:var(--paper-raised);
+  overflow:hidden;
+  max-height:0;
+  transition:max-height .35s ease;
+}
+.phase-body.open{max-height:none;}
+.phase-body-inner{padding:6px 16px 16px;}
+
+.block{margin-top:16px;}
+.block:first-child{margin-top:14px;}
+.block-title{
+  font-family:'Fraunces'; font-weight:600; font-size:15.5px;
+  margin:0 0 8px;
+  color:var(--ink);
+}
+.block-progress{font-size:11.5px; color:var(--ink-soft); font-weight:400; font-family:'IBM Plex Sans';}
+
+ul.items{list-style:none; margin:0; padding:0;}
+li.item{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  padding:6px 2px;
+  border-bottom:1px solid var(--line);
+  font-size:14px;
+  cursor:pointer;
+}
+li.item:last-child{border-bottom:none;}
+.checkbox{
+  flex:0 0 auto;
+  width:17px; height:17px;
+  border:1.5px solid var(--ink-soft);
+  border-radius:4px;
+  margin-top:2px;
+  display:flex; align-items:center; justify-content:center;
+  transition:background .15s, border-color .15s;
+}
+.checkbox svg{width:10px; height:10px; opacity:0; transition:opacity .1s;}
+li.item.checked .checkbox{background:var(--sage); border-color:var(--sage);}
+li.item.checked .checkbox svg{opacity:1;}
+li.item.checked .item-text{color:var(--ink-soft); text-decoration:line-through; text-decoration-color:var(--line);}
+
+.note{
+  margin:14px 0 4px;
+  padding:10px 12px;
+  background:var(--sage-soft);
+  border-radius:8px;
+  font-size:13px;
+  color:#3B4A3D;
+}
+.note b{font-family:'Fraunces'; font-weight:600;}
+
+footer.chain{
+  margin-top:38px;
+  padding:20px 18px;
+  background:var(--navy);
+  color:#EDEEE9;
+  border-radius:12px;
+  text-align:center;
+}
+footer.chain .chain-label{font-size:11px; letter-spacing:.03em; opacity:.7; margin:0 0 10px;}
+footer.chain .chain-flow{
+  font-family:'Fraunces'; font-weight:500; font-size:14.5px;
+  line-height:1.9;
+}
+footer.chain .chain-note{font-size:12.5px; opacity:.75; margin-top:10px; font-style:italic;}
+
+@media (max-width:480px){
+  .wrap{padding:24px 14px 60px;}
+  .tl-node{min-width:112px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">BASI MAT PILATES · THEORIE</p>
+    <h1>Fahrplan Sept–Dez</h1>
+    <p class="sub">September nutzt die freie Kapazität für den Grundstoff. Oktober &amp; November halten Konsistenz mit 1× 60&nbsp;Min/Woche. Dezember ist der Endspurt zur Prüfung.</p>
+  </header>
+
+  <div class="overall">
+    <div class="overall-top">
+      <span>Gesamtfortschritt</span>
+      <span id="overallPct">0%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="overallBar" style="width:0%"></div></div>
+  </div>
+
+  <nav class="timeline" id="timeline"></nav>
+
+  <div id="phases"></div>
+
+  <footer class="chain">
+    <p class="chain-label">MASTER CONNECTION</p>
+    <p class="chain-flow">Bone → Joint → Movement → Muscle → Muscle Action → Contraction → Alignment → Pilates Exercise → Cue / Modification</p>
+    <p class="chain-note">Wenn ich diese Kette bei einer Übung erklären kann, habe ich das Thema wirklich verstanden.</p>
+  </footer>
+
+</div>
+
+<script>
+const DATA = [
+  {
+    id:'sep', label:'September', range:'13.–30.09.', color:'red',
+    cadence:'2–3× 60–90 Min/Woche', tagline:'Hauptphase — mehr Kapazität, Grundstoff komplett durchziehen.',
+    blocks:[
+      {title:'Anatomical Language', items:[
+        'Superior/inferior, anterior/posterior, medial/lateral, proximal/distal, superficial/deep',
+        'Flexion/extension, abduction/adduction, internal/external rotation, circumduction, lateral flexion',
+        'Alle Begriffe ohne Unterlagen erklären, 10 eigene Beispiele'
+      ]},
+      {title:'Skeletal System', items:[
+        'Body map: Skull, Spine, Rib cage, Pelvis, Shoulder girdle, Upper/Lower extremity',
+        'Spine: Cervical, Thoracic, Lumbar, Sacrum, Coccyx, Vertebra, Discs',
+        'Major bones: Sternum, Ribs, Clavicle, Scapula, Humerus, Radius, Ulna, Pelvis, Femur, Tibia, Fibula',
+        'Körper zeichnen + beschriften, jeden Knochen lokalisieren'
+      ]},
+      {title:'Joints', items:[
+        'Joint types, Stability vs. Mobility',
+        'Shoulder, Elbow, Wrist, Spine, Hip, Knee, Ankle',
+        'Je Gelenk: Welche Knochen? Welche Bewegungen? Welche Muskeln?'
+      ]},
+      {title:'Planes + Axes', items:[
+        'Sagittal / Frontal / Transverse plane',
+        'Sagittal / Frontal / Vertical axis',
+        'Flexion/Extension, Abduction/Adduction, Rotation, Lateral flexion',
+        '5 Pilates Exercises analysieren'
+      ]},
+      {title:'Muscle Basics', items:[
+        'Muscle, Tendon, Origin, Insertion, Action',
+        'Agonist, Antagonist, Synergist, Stabilizer',
+        'Kette: Muscle → Bone → Joint → Movement'
+      ]},
+      {title:'Core Muscles', items:[
+        'Transversus abdominis, Rectus abdominis, Int./Ext. oblique, Multifidus, Pelvic floor, Diaphragm',
+        'Je Muskel: Wo? Was macht er? Womit arbeitet er? Pilates-Relevanz + Exercise-Beispiel',
+        'Breathing ↔ Core, Diaphragm ↔ Pelvic floor ↔ Abdominal wall ↔ Spine'
+      ]},
+      {title:'Hips + Legs', items:[
+        'Gluteus max./medius, Iliopsoas, Quadriceps, Hamstrings, Adductors, Gastrocnemius, Soleus, Tibialis anterior',
+        'Je Muskel: Location, Bones/Joint, Main action, Pilates exercise',
+        'Muskel am eigenen Körper lokalisieren'
+      ]},
+      {title:'Back + Shoulders', items:[
+        'Erector spinae, Multifidus, Quadratus lumborum, Latissimus dorsi, Trapezius, Rhomboids, Rotator cuff',
+        'Scapula, Clavicle, Humerus — Bewegung + Stabilität'
+      ]}
+    ],
+    note:'Check-in Ende September: Was sitzt sicher (🟢), was ist wackelig (🟡/🔴)? Das steuert den Fokus für Oktober.'
+  },
+  {
+    id:'okt', label:'Oktober', range:'', color:'ochre',
+    cadence:'1× 60 Min/Woche', tagline:'Konsolidierung — kein neuer Massenstoff, Wissen sitzen lassen.',
+    blocks:[
+      {title:'Muscle Mechanics + Alignment', items:[
+        'Motor unit, Contraction (concentric/eccentric/isometric)',
+        'Agonist/Antagonist/Synergist/Stabilizer in Bewegung anwenden',
+        'Neutral spine, Pelvic/Rib cage/Scapular/Head placement, Plumb line, Faulty posture'
+      ]},
+      {title:'Spine + Contraindications', items:[
+        'Cervical/Thoracic/Lumbar spine, Sacrum',
+        'Flexion/Extension/Rotation/Lateral flexion der Wirbelsäule',
+        'Contraindications, Precautions, Modifications, Safety'
+      ]},
+      {title:'Core + Breath + Pelvis', items:[
+        'Pelvis anatomy + placement, Breath cycle, Diaphragm, Abdominal wall, Pelvic floor',
+        'Core stability, Pelvis ↔ Spine',
+        'BASI: Pelvis & Breath Cycle / Core Strength & Effective Exercises'
+      ]}
+    ],
+    note:'Schwachstellen-Wiederholung: alle 🟡/🔴 Themen aus dem September-Check-in gezielt nacharbeiten.'
+  },
+  {
+    id:'nov', label:'November', range:'', color:'ochre',
+    cadence:'1× 60 Min/Woche', tagline:'Anwendung — Theorie an echten Exercises durchspielen.',
+    blocks:[
+      {title:'Posture Assessment', items:[
+        'Principles of Alignment, Plumb Line, Faulty Posture',
+        'Was sehe ich? Welche Struktur betroffen? Welche Fehlstellung? Welche Muskeln? Was korrigieren?'
+      ]},
+      {title:'Exercise Analysis I', items:[
+        '5 BASI Exercises: Starting position, Movement, Plane, Axis, Joint(s)',
+        'Primary muscles, Muscle action, Contraction type, Stabilizers',
+        'Alignment, Breathing, Safety, Modification, Progression'
+      ]},
+      {title:'Exercise Analysis II', items:[
+        'Weitere 5 Exercises nach demselben Schema',
+        'Master Connection: Bone → Joint → Movement → Muscle → Contraction → Exercise'
+      ]},
+      {title:'BASI Block System + Teaching', items:[
+        'BASI Block System, CTTP, Warm-up, Progressive layering, Sequencing',
+        'Cueing: Verbal, Visual, Imagery, Observation, Correction, Safety'
+      ]}
+    ]
+  },
+  {
+    id:'dez', label:'Dezember', range:'', color:'red',
+    cadence:'Endspurt', tagline:'Mock Exam, Schwachstellen, Prüfung.',
+    blocks:[
+      {title:'Mock Exam', items:[
+        'Anatomy: Bones, Joints, Planes, Axes, Movements, Muscles, Actions, Contractions, Core, Spine',
+        'BASI: Alignment, Posture, Contraindications, Cueing, Adaptation, Progression, Block System, Programming',
+        'Ampel-Check: 🔴 nicht sicher / 🟡 unsicher / 🟢 sicher'
+      ]},
+      {title:'Red Day', items:[
+        'Alle roten Themen aus Mock Exam wiederholen',
+        'Keine Zeit auf bereits sicheres Material verschwenden'
+      ]},
+      {title:'Final Recall', items:[
+        'Ohne Unterlagen erklären: Körperaufbau, Wirbelsäule, Pelvis, Major bones/joints',
+        'Planes, Axes, Movements, Muscles, Actions, Contractions, Core, Breathing',
+        'Alignment, Posture, Contraindications, Exercise analysis, Block System, Teaching, Cueing, Adaptation, Progression'
+      ]},
+      {title:'🎓 Prüfungstag', items:[
+        'Leichte Wiederholung, Fachbegriffe anschauen',
+        'Keine neuen Themen — Prüfung!'
+      ]}
+    ]
+  }
+];
+
+const STORAGE_KEY = 'basi-theorie-checklist-state';
+let checkedState = {};
+
+function itemId(phaseId, blockIdx, itemIdx){ return phaseId+'-'+blockIdx+'-'+itemIdx; }
+
+function countTotals(phase){
+  let total=0, done=0;
+  phase.blocks.forEach((b, bi)=>{
+    b.items.forEach((it, ii)=>{
+      total++;
+      if(checkedState[itemId(phase.id,bi,ii)]) done++;
+    });
+  });
+  return {total, done};
+}
+
+function render(){
+  const tl = document.getElementById('timeline');
+  const ph = document.getElementById('phases');
+  tl.innerHTML=''; ph.innerHTML='';
+
+  let grandTotal=0, grandDone=0;
+
+  DATA.forEach((phase, pIdx)=>{
+    const {total, done} = countTotals(phase);
+    grandTotal += total; grandDone += done;
+    const pct = total ? Math.round(done/total*100) : 0;
+
+    // timeline node
+    const node = document.createElement('div');
+    node.className = 'tl-node';
+    node.innerHTML = `
+      <p class="tl-label">${phase.label}</p>
+      <p class="tl-cadence">${phase.cadence}</p>
+      <div class="tl-bar"><div class="tl-bar-fill" style="width:${pct}%"></div></div>
+    `;
+    node.addEventListener('click', ()=>{
+      document.getElementById('sec-'+phase.id).scrollIntoView({behavior:'smooth', block:'start'});
+      openPhase(phase.id, true);
+    });
+    tl.appendChild(node);
+
+    // phase section
+    const sec = document.createElement('section');
+    sec.className = 'phase color-'+phase.color;
+    sec.id = 'sec-'+phase.id;
+
+    let blocksHtml = '';
+    phase.blocks.forEach((b, bi)=>{
+      const bDone = b.items.filter((it,ii)=>checkedState[itemId(phase.id,bi,ii)]).length;
+      let itemsHtml = '';
+      b.items.forEach((it, ii)=>{
+        const id = itemId(phase.id,bi,ii);
+        const checked = !!checkedState[id];
+        itemsHtml += `
+          <li class="item ${checked?'checked':''}" data-id="${id}">
+            <span class="checkbox"><svg viewBox="0 0 10 10"><polyline points="1,5 4,8 9,1" fill="none" stroke="#fff" stroke-width="1.6"/></svg></span>
+            <span class="item-text">${it}</span>
+          </li>`;
+      });
+      blocksHtml += `
+        <div class="block">
+          <p class="block-title">${b.title} <span class="block-progress">${bDone}/${b.items.length}</span></p>
+          <ul class="items">${itemsHtml}</ul>
+        </div>`;
+    });
+
+    const noteHtml = phase.note ? `<div class="note">⭐ ${phase.note}</div>` : '';
+
+    sec.innerHTML = `
+      <div class="phase-head" id="head-${phase.id}">
+        <span class="dot"></span>
+        <h2>${phase.label}${phase.range ? ' · '+phase.range : ''}</h2>
+        <span class="cadence-tag">${phase.cadence}</span>
+        <span class="chev">▾</span>
+      </div>
+      <div class="phase-tagline">${phase.tagline}</div>
+      <div class="phase-body" id="body-${phase.id}">
+        <div class="phase-body-inner">
+          ${blocksHtml}
+          ${noteHtml}
+        </div>
+      </div>
+    `;
+    ph.appendChild(sec);
+
+    sec.querySelector('.phase-head').addEventListener('click', ()=> togglePhase(phase.id));
+  });
+
+  const gPct = grandTotal ? Math.round(grandDone/grandTotal*100) : 0;
+  document.getElementById('overallPct').textContent = gPct+'%';
+  document.getElementById('overallBar').style.width = gPct+'%';
+
+  // wire checkboxes
+  document.querySelectorAll('li.item').forEach(li=>{
+    li.addEventListener('click', ()=> toggleItem(li.dataset.id));
+  });
+
+  // open first phase by default
+  openPhase(DATA[0].id, true);
+}
+
+function togglePhase(id){
+  const body = document.getElementById('body-'+id);
+  const head = document.getElementById('head-'+id);
+  const isOpen = body.classList.contains('open');
+  if(isOpen){ body.classList.remove('open'); body.style.maxHeight=null; head.classList.remove('open'); }
+  else{ openPhase(id, false); }
+}
+
+function openPhase(id, exclusive){
+  if(exclusive){
+    document.querySelectorAll('.phase-body').forEach(b=>{ b.classList.remove('open'); b.style.maxHeight=null; });
+    document.querySelectorAll('.phase-head').forEach(h=>h.classList.remove('open'));
+  }
+  const body = document.getElementById('body-'+id);
+  const head = document.getElementById('head-'+id);
+  body.classList.add('open');
+  head.classList.add('open');
+  body.style.maxHeight = body.scrollHeight + 'px';
+}
+
+async function toggleItem(id){
+  checkedState[id] = !checkedState[id];
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(checkedState));
+  }catch(e){ console.error('storage error', e); }
+  render();
+  // re-open the phase this item belongs to
+  const phaseId = id.split('-')[0];
+  openPhase(phaseId, true);
+}
+
+async function init(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY);
+    if(res && res.value) checkedState = JSON.parse(res.value);
+  }catch(e){ /* no saved state yet */ }
+  render();
+}
+
+init();
+</script>
+</body>
+</html>
