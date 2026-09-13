@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -486,22 +487,26 @@ function openPhase(id, exclusive){
   body.style.maxHeight = body.scrollHeight + 'px';
 }
 
-async function toggleItem(id){
-  checkedState[id] = !checkedState[id];
+function saveState(){
   try{
-    await window.storage.set(STORAGE_KEY, JSON.stringify(checkedState));
-  }catch(e){ console.error('storage error', e); }
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+  }catch(e){ console.error('localStorage speichern fehlgeschlagen', e); }
+}
+
+function toggleItem(id){
+  checkedState[id] = !checkedState[id];
+  saveState();
   render();
   // re-open the phase this item belongs to
   const phaseId = id.split('-')[0];
   openPhase(phaseId, true);
 }
 
-async function init(){
+function init(){
   try{
-    const res = await window.storage.get(STORAGE_KEY);
-    if(res && res.value) checkedState = JSON.parse(res.value);
-  }catch(e){ /* no saved state yet */ }
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) checkedState = JSON.parse(raw);
+  }catch(e){ console.error('localStorage lesen fehlgeschlagen', e); }
   render();
 }
 
